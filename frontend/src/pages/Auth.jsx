@@ -413,6 +413,12 @@ export default function Auth() {
             </motion.form>
           )}
         </AnimatePresence>
+
+        <div style={{ marginTop: '1.25rem', textAlign: 'center', fontSize: '0.825rem' }}>
+          <Link to="/official-login" style={{ color: 'var(--primary)', fontWeight: 700, textDecoration: 'none' }}>
+            Department / Official Portal Login →
+          </Link>
+        </div>
       </motion.div>
     </div>
   );

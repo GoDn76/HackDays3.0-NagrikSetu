@@ -6,6 +6,7 @@ import AIAssistant from './components/AIAssistant';
 import AppErrorBoundary from './components/common/AppErrorBoundary';
 import Landing from './pages/Landing';
 import Auth from './pages/Auth';
+import DepartmentLogin from './pages/DepartmentLogin';
 import CitizenDashboard from './pages/CitizenDashboard';
 import NewGrievance from './pages/NewGrievance';
 import TrackComplaint from './pages/TrackComplaint';
@@ -52,6 +53,7 @@ function AppRoutes() {
     <Routes>
       <Route path="/" element={<Landing />} />
       <Route path="/auth" element={user ? <Navigate to={user.role === 'admin' || user.role === 'department' ? '/admin' : '/dashboard'} replace /> : <Auth />} />
+      <Route path="/official-login" element={user ? <Navigate to={user.role === 'admin' || user.role === 'department' ? '/admin' : '/dashboard'} replace /> : <DepartmentLogin />} />
       <Route path="/demo-mode" element={<><Navbar /><DemoMode /></>} />
       <Route path="/qr-zones" element={<QRZones />} />
       <Route path="/qr-report/:zoneId" element={<QRZoneReport />} />
