@@ -26,7 +26,7 @@ services:
     environment:
       FLASK_ENV: ${FLASK_ENV:-production}
       PORT: 5000
-      DATABASE_URL: postgresql://${POSTGRES_USER:-nagriksetu}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-nagriksetu}
+      DATABASE_URL: ${DATABASE_URL:-postgresql://${POSTGRES_USER:-nagriksetu}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-nagriksetu}}
     ports:
       - "${BACKEND_PORT:-5000}:5000"
     depends_on:
