@@ -27,7 +27,7 @@ const getLocationCoordinates = (location) => {
 
 const formatLocationCoordinate = (value) => Number(value).toFixed(6);
 
-const API_ORIGIN = (import.meta.env.VITE_API_BASE_URL || import.meta.env.VITE_API_BASE || 'http://localhost:5000/api').replace(/\/api\/?$/, '');
+const API_ORIGIN = (import.meta.env.VITE_API_BASE_URL || import.meta.env.VITE_API_BASE || (import.meta.env.PROD ? '/api' : 'http://localhost:5000/api')).replace(/\/api\/?$/, '');
 
 const resolveEvidenceImageUrl = (item) => {
   const rawUrl = item?.url || item?.secureUrl || item?.path || '';
