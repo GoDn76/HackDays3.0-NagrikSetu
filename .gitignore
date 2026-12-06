@@ -1,0 +1,41 @@
+# Environments
+.env
+.env.*
+!.env.example
+!backend/.env.example
+!frontend/.env.example
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Node / Frontend
+node_modules/
+frontend/node_modules/
+client/node_modules/
+server/node_modules/
+dist/
+build/
+frontend/dist/
+client/dist/
+
+# Uploads
+uploads/
+backend/uploads/
+server/uploads/
+
+# Logs
+*.log
+npm-debug.log*
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
