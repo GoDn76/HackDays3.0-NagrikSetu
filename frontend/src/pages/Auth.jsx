@@ -70,7 +70,7 @@ export default function Auth() {
       } else {
         user = await register(form.name, form.email, form.password, form.phone);
       }
-      navigate(user.role === 'admin' ? '/admin' : '/dashboard');
+      navigate(user.role === 'admin' || user.role === 'department' ? '/admin' : '/dashboard');
     } catch (err) {
       setError(err.response?.data?.error || 'Something went wrong. Please try again.');
     } finally {

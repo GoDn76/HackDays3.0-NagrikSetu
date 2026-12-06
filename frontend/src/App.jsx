@@ -38,7 +38,7 @@ function ProtectedRoute({ children, roles }) {
 
   if (!user) return <Navigate to="/auth" replace />;
   if (roles && !roles.includes(user.role)) {
-    return <Navigate to={user.role === 'admin' ? '/admin' : '/dashboard'} replace />;
+    return <Navigate to={user.role === 'admin' || user.role === 'department' ? '/admin' : '/dashboard'} replace />;
   }
 
   return children;
@@ -51,7 +51,7 @@ function AppRoutes() {
     <>
     <Routes>
       <Route path="/" element={<Landing />} />
-      <Route path="/auth" element={user ? <Navigate to={user.role === 'admin' ? '/admin' : '/dashboard'} replace /> : <Auth />} />
+      <Route path="/auth" element={user ? <Navigate to={user.role === 'admin' || user.role === 'department' ? '/admin' : '/dashboard'} replace /> : <Auth />} />
       <Route path="/demo-mode" element={<><Navbar /><DemoMode /></>} />
       <Route path="/qr-zones" element={<QRZones />} />
       <Route path="/qr-report/:zoneId" element={<QRZoneReport />} />
