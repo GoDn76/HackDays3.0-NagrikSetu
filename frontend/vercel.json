@@ -1,14 +1,6 @@
 {
   "rewrites": [
     {
-      "source": "/api/(.*)",
-      "destination": "https://ns-bk.godn.qd.je/api/$1"
-    },
-    {
-      "source": "/uploads/(.*)",
-      "destination": "https://ns-bk.godn.qd.je/uploads/$1"
-    },
-    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
